@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eedf">
+  <title>唐僧与悟空 · 文字护法</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4eedf' stroke='%231b221e' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231b221e' font-family='serif'%3E%E6%82%9F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/game.css?v=82">
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <svg class="page-ink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <filter id="pageInkFar" x="-15%" y="-25%" width="130%" height="160%">
+        <feGaussianBlur stdDeviation="16"/>
+      </filter>
+      <filter id="pageInkMid" x="-15%" y="-25%" width="130%" height="160%">
+        <feGaussianBlur stdDeviation="5.5"/>
+      </filter>
+      <filter id="pageInkNear" x="-15%" y="-25%" width="130%" height="160%">
+        <feGaussianBlur stdDeviation="1.6"/>
+      </filter>
+      <filter id="pageInkMist" x="-25%" y="-60%" width="150%" height="240%">
+        <feGaussianBlur stdDeviation="22"/>
+      </filter>
+    </defs>
+    <g fill="#33372d" opacity=".17" filter="url(#pageInkFar)">
+      <path d="M-120 812 C 30 742 96 686 196 664 C 296 642 344 696 438 726 C 528 754 596 782 700 842 L 700 960 L -120 960 Z"/>
+      <path d="M1700 800 C 1548 730 1478 678 1382 660 C 1284 642 1230 700 1142 728 C 1058 754 1000 790 916 850 L 916 960 L 1700 960 Z"/>
+      <path d="M-200 806 C -84 700 -10 620 108 578 C 198 546 268 606 350 664 C 424 716 500 764 582 826 L 582 960 L -200 960 Z"/>
+      <path d="M1800 806 C 1684 700 1610 620 1492 578 C 1402 546 1332 606 1250 664 C 1176 716 1100 764 1018 826 L 1018 960 L 1800 960 Z"/>
+    </g>
+    <g fill="#2c3027" opacity=".26" filter="url(#pageInkMid)">
+      <path d="M-90 870 C 34 788 92 706 172 670 C 250 634 300 700 380 742 C 452 780 508 824 566 900 L 566 960 L -90 960 Z"/>
+      <path d="M1690 862 C 1570 782 1512 700 1434 666 C 1356 632 1302 700 1220 742 C 1146 780 1090 826 1032 900 L 1032 960 L 1690 960 Z"/>
+    </g>
+    <g fill="#22261f" opacity=".36" filter="url(#pageInkNear)">
+      <path d="M-60 960 C 40 892 92 830 150 806 C 196 786 232 812 272 842 C 312 872 350 900 402 960 Z"/>
+      <path d="M1660 960 C 1560 890 1508 832 1450 808 C 1404 788 1368 814 1328 844 C 1288 874 1250 900 1198 960 Z"/>
+      <path d="M300 960 C 360 918 396 884 430 868 C 458 855 482 872 510 900 C 534 924 552 942 580 960 Z"/>
+    </g>
+    <g stroke="#262a22" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".28" filter="url(#pageInkNear)">
+      <path d="M150 960 C 158 866 166 780 158 700 C 154 660 146 624 132 590"/>
+      <path d="M160 782 C 196 762 226 744 252 718"/>
+      <path d="M156 700 C 128 680 108 662 92 640"/>
+      <path d="M150 646 C 174 628 196 616 222 610"/>
+    </g>
+    <g fill="#262a22" opacity=".24" filter="url(#pageInkNear)">
+      <path d="M252 718 C 288 704 318 700 348 704 C 314 716 284 724 256 726 Z"/>
+      <path d="M240 728 C 262 704 282 690 306 680 C 288 702 268 718 246 734 Z"/>
+      <path d="M92 640 C 66 622 48 606 34 586 C 62 594 86 610 104 630 Z"/>
+      <path d="M104 648 C 84 670 66 684 44 694 C 60 672 78 656 98 642 Z"/>
+      <path d="M222 610 C 254 598 282 596 310 602 C 280 612 252 616 226 616 Z"/>
+      <path d="M150 600 C 176 584 200 576 226 574 C 200 590 178 600 154 606 Z"/>
+      <path d="M136 590 C 112 570 96 552 84 530 C 108 540 130 558 146 578 Z"/>
+      <path d="M158 794 C 136 812 118 826 96 836 C 114 816 132 802 152 792 Z"/>
+    </g>
+    <g filter="url(#pageInkMist)">
+      <ellipse cx="230" cy="846" rx="380" ry="52" fill="#efe6d2" opacity=".5"/>
+      <ellipse cx="1390" cy="856" rx="400" ry="54" fill="#efe6d2" opacity=".46"/>
+    </g>
+  </svg>
+  <div id="app" class="game-shell">
+    <header class="topbar">
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="暂停">Ⅱ</button>
+      <div class="chapter">
+        <span class="chapter-kicker">双僧对垒 · 白虎岭</span>
+        <div class="wave-line">
+          <strong id="waveLabel">第 1 / 10 波</strong>
+          <span id="waveState" class="wave-state">整备中</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn sound-btn" type="button" aria-label="音效">♪</button>
+        <button id="speedBtn" class="speed-btn" type="button" aria-label="游戏速度">×1</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="board-wrap" id="boardWrap">
+        <canvas id="gameCanvas" width="600" height="960" aria-label="取经路棋盘"></canvas>
+        <div class="board-shade" aria-hidden="true"></div>
+
+        <div class="hud-strip">
+          <div class="resource-pill">
+            <span class="coin-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><rect x="9.4" y="9.4" width="5.2" height="5.2" rx=".7"/><path d="M12 1.6v2M12 20.4v2M1.6 12h2M20.4 12h2"/></svg></span>
+            <span id="goldValue">10</span>
+          </div>
+          <div class="resource-pill heart-pill" title="我方唐僧">
+            <span class="heart-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 21V3.2"/><path d="M7.4 4.2c3-1.5 5.4 1.3 9.8.1v6.4c-4.4 1.2-6.8-1.6-9.8-.1z"/><path d="M7.2 10.2h2.1"/></svg></span>
+            <span id="lifeValue">20</span>
+          </div>
+          <div class="resource-pill enemy-pill" title="敌方唐僧">
+            <span class="enemy-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.2 19.6c-1.5-2-2.2-4.1-1.8-6.5C3.9 9 7.6 6.1 12 6.1s8.1 2.9 8.6 7c.4 2.4-.3 4.5-1.8 6.5"/><path d="M6.7 6.8 5 3.2l3.6 1.5M17.3 6.8 19 3.2l-3.6 1.5"/><path d="M9.2 12.1h1.9M13 12.1h1.9"/><path d="M9.4 16.1c1.8 1.5 3.4 1.5 5.2 0"/></svg></span>
+            <span id="enemyValue">20</span>
+          </div>
+          <div class="resource-pill troop-pill" title="场上妖怪（我方 : 敌方）">
+            <span class="troop-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V4.4"/><path d="M12 4.7c2.7-.4 4.7.8 5.8 3.1-1.7.5-3.6.2-5.8-1.4"/><path d="M12 4.7c-2.7-.4-4.7.8-5.8 3.1 1.7.5 3.6.2 5.8-1.4"/><path d="M9 20h6"/></svg></span>
+            <span id="troopValue">0</span>
+          </div>
+          <div class="resource-pill shovel-pill" title="可用铲子（开辟紫格）">
+            <span class="shovel-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.9 3.5 12.7 8.7"/><path d="M19 4.6 17.1 2.7"/><path d="M12.9 8.5c-2.5.2-4.5 1.6-5.7 4.1-1 2.1-1 4-1 4.7.6 0 2.5 0 4.6-1 2.5-1.2 3.9-3.2 4.1-5.7z"/></svg></span>
+            <span id="shovelValue">0</span>
+          </div>
+        </div>
+
+        <div id="waveBanner" class="wave-banner" aria-live="polite">
+          <span id="waveBannerKicker">第一难</span>
+          <strong id="waveBannerTitle">山雾初起</strong>
+        </div>
+
+        <div id="waveCta" class="wave-cta hidden">
+          <span id="waveCtaTime">6</span>
+          <span>提前迎战</span>
+        </div>
+
+        <div id="toast" class="toast" aria-live="polite"></div>
+        <div id="coach" class="coach hidden">
+          <span class="coach-seal">诀</span>
+          <p id="coachText">双阵对垒：红色为妖道，蓝格布阵，紫格须<em>铲子</em>；<em>招募</em>有概率得铲，两字成缘召护法并占两个相邻格，人猴猪马成灵更易招到。</p>
+          <button id="coachClose" type="button" aria-label="关闭提示">×</button>
+        </div>
+
+        <aside id="inspector" class="inspector hidden">
+          <button id="inspectorClose" class="inspector-close" type="button" aria-label="关闭">×</button>
+          <span id="inspectorKicker" class="inspector-kicker">字牌</span>
+          <strong id="inspectorTitle">悟</strong>
+          <p id="inspectorBody">属于「孙悟空」配方。</p>
+          <div id="inspectorStats" class="inspector-stats"></div>
+          <button id="inspectorAction" class="inspector-action" type="button">化去</button>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="controls">
+      <div class="recipe-row">
+        <div id="recipeStrip" class="recipe-strip"></div>
+        <button id="codexBtn" class="codex-btn" type="button">缘分簿</button>
+      </div>
+
+      <div id="hand" class="hand" aria-label="字牌栏"></div>
+
+      <div class="action-row">
+        <button id="summonBtn" class="summon-btn" type="button">
+          <span class="summon-ink">招募</span>
+          <span class="summon-cost"><i>钱</i><b id="summonCostValue">8</b></span>
+        </button>
+        <button id="ultimateBtn" class="ultimate-btn" type="button" disabled>
+          <span class="ultimate-ring" id="ultimateRing"></span>
+          <span class="ultimate-copy">
+            <b>紧箍咒</b>
+            <small id="ultimateText">度化 0</small>
+          </span>
+        </button>
+        <button id="shovelBtn" class="shovel-btn" type="button" aria-label="铲子开地">
+          <span class="shovel-ink">铲</span>
+          <b id="shovelBtnValue">0</b>
+        </button>
+        <button id="hintBtn" class="hint-btn" type="button" aria-label="玩法提示">?</button>
+      </div>
+    </footer>
+
+    <section id="menuScreen" class="screen menu-screen show">
+      <div class="menu-sun" aria-hidden="true"></div>
+      <svg class="menu-ink" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="inkFar" x="-12%" y="-25%" width="124%" height="150%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.01 0.02" numOctaves="3" seed="11" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <filter id="inkMid" x="-12%" y="-25%" width="124%" height="150%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.024" numOctaves="4" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="3.4"/>
+          </filter>
+          <filter id="inkNear" x="-12%" y="-20%" width="124%" height="145%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="19" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="1.6"/>
+          </filter>
+          <linearGradient id="inkFarFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a5348" stop-opacity="0.26"/>
+            <stop offset="1" stop-color="#3a433a" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="inkMidFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#38423a" stop-opacity="0.46"/>
+            <stop offset="1" stop-color="#252e26" stop-opacity="0.22"/>
+          </linearGradient>
+          <linearGradient id="inkNearFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a332a" stop-opacity="0.66"/>
+            <stop offset="1" stop-color="#1c241d" stop-opacity="0.4"/>
+          </linearGradient>
+          <linearGradient id="inkMist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6f0e2" stop-opacity="0"/>
+            <stop offset="0.65" stop-color="#f2ebdb" stop-opacity="0.42"/>
+            <stop offset="1" stop-color="#e6dcc5" stop-opacity="0.72"/>
+          </linearGradient>
+          <filter id="inkSoft" x="-20%" y="-120%" width="140%" height="340%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+        </defs>
+        <g filter="url(#inkFar)" opacity="0.85">
+          <path fill="url(#inkFarFill)" d="M0 355 C60 320 90 330 130 292 C180 244 210 262 258 300 C300 332 330 300 380 258 C428 218 458 236 500 276 C548 320 580 294 630 250 C682 204 714 226 760 266 C810 310 846 280 900 240 C956 198 990 224 1040 266 C1086 304 1128 286 1200 330 L1200 560 L0 560 Z"/>
+        </g>
+        <rect x="-10" y="404" width="1220" height="28" fill="#f7f1e3" opacity="0.5" filter="url(#inkSoft)"/>
+        <g filter="url(#inkMid)" opacity="0.9">
+          <path fill="url(#inkMidFill)" d="M0 432 C70 396 120 408 180 362 C236 318 280 342 330 384 C378 424 420 402 470 360 C522 316 564 344 612 386 C662 430 706 406 758 364 C812 320 852 344 906 386 C956 426 1002 404 1056 366 C1110 328 1150 348 1200 382 L1200 560 L0 560 Z"/>
+        </g>
+        <rect x="-10" y="468" width="1220" height="20" fill="#f5eddd" opacity="0.44" filter="url(#inkSoft)"/>
+        <g filter="url(#inkNear)" opacity="0.95">
+          <path fill="url(#inkNearFill)" d="M0 500 C80 474 150 486 220 450 C290 414 350 434 410 468 C470 502 530 482 600 448 C670 414 730 436 796 470 C862 504 918 486 986 454 C1054 422 1114 442 1200 480 L1200 560 L0 560 Z"/>
+        </g>
+        <g stroke="#26302a" stroke-linecap="round" fill="none" opacity="0.16">
+          <path d="M118 470 C154 448 182 436 216 424" stroke-width="2.4"/>
+          <path d="M236 442 C268 422 300 414 336 416" stroke-width="1.6"/>
+          <path d="M412 486 C448 462 478 448 514 446" stroke-width="2"/>
+          <path d="M560 458 C596 438 628 432 664 438" stroke-width="1.4"/>
+          <path d="M726 492 C762 468 796 456 832 454" stroke-width="2.2"/>
+          <path d="M886 470 C918 452 950 448 984 454" stroke-width="1.5"/>
+          <path d="M1032 494 C1064 476 1096 470 1128 478" stroke-width="1.8"/>
+        </g>
+        <rect x="0" y="518" width="1200" height="42" fill="url(#inkMist)"/>
+      </svg>
+      <div class="menu-cloud cloud-a" aria-hidden="true"></div>
+      <div class="menu-cloud cloud-b" aria-hidden="true"></div>
+      <p class="menu-verse menu-verse-n" aria-hidden="true">心猿归正</p>
+      <p class="menu-verse menu-verse-q" aria-hidden="true">白骨岭前妖风起</p>
+
+      <div class="menu-content">
+        <p class="eyebrow">西游文字护法</p>
+        <h1 class="game-title">
+          <span>唐僧</span>
+          <em>与</em>
+          <span>悟空</span>
+        </h1>
+        <p class="menu-subtitle">双僧对垒 · 字字皆兵</p>
+
+        <div class="title-seal" aria-hidden="true">取<br>经</div>
+
+        <div class="menu-characters" aria-hidden="true">
+          <span class="monk-figure">唐</span>
+          <span class="staff-line"></span>
+          <span class="monkey-figure">悟</span>
+        </div>
+
+        <div class="menu-actions">
+          <button id="startBtn" class="primary-btn" type="button">开始取经</button>
+          <button id="howBtn" class="ghost-btn" type="button">玩法说明</button>
+        </div>
+        <div class="rank-badge" aria-label="当前取经段位">
+          <span class="rank-badge-label">取经段位</span>
+          <b id="rankValue">沙弥·一</b>
+          <span id="rankPips" class="rank-pips" aria-hidden="true"></span>
+          <span id="rankNext" class="rank-next">再胜 1 局 · 沙弥·二</span>
+        </div>
+        <p class="best-line">最深行至 <b id="bestWave">第 0 波</b></p>
+        <p class="menu-note">原创实现 · 无外部素材 · 支持触屏与鼠标</p>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="modal-layer" aria-hidden="true">
+      <div class="modal-card pause-card">
+        <span class="modal-kicker">且住云头</span>
+        <h2>暂停取经</h2>
+        <p>棋局已定，妖怪也歇一歇。</p>
+        <button id="resumeBtn" class="primary-btn compact" type="button">继续</button>
+        <button id="restartBtn" class="ghost-btn compact" type="button">重开此难</button>
+        <button id="pauseHomeBtn" class="text-btn" type="button">返回山门</button>
+      </div>
+    </section>
+
+    <section id="howScreen" class="modal-layer" aria-hidden="true">
+      <div class="modal-card how-card">
+        <button id="howClose" class="modal-close" type="button" aria-label="关闭">×</button>
+        <span class="modal-kicker">取经要诀</span>
+        <h2>招募成缘，双阵对垒</h2>
+        <ol class="how-list">
+          <li><b>招募</b><span>初始 10 钱且无手牌；招募一次花费 8 钱补满手牌，每过五关涨 2 钱，手中未上阵的牌（含回收的护法牌）都会被新招募的牌替换。</span></li>
+          <li><b>布阵</b><span>把字牌拖进我方方格空位；护法也能拖回手牌，再拖回空阵位即可复原。</span></li>
+          <li><b>开地</b><span>红色是妖怪行进的路线，蓝色方格可直接布阵；紫色方格尚未开辟，点铲子再点紫格即可挖开，一把铲子只开一格，招募时有概率获得铲子。</span></li>
+          <li><b>合成</b><span>把字拖进空位，或直接把字拖到棋盘上已有的配字处，即可当场成缘召出护法；两字护法会占据两个相邻格，需先留出空位。人、猴、猪、马为单字灵符，落阵即召，只占一格。</span></li>
+          <li><b>兵种</b><span>射手远程狙击、棍棒横扫近身、长枪直线贯穿、大刀裂地群伤。</span></li>
+          <li><b>专属技</b><span>两字护法有自动施放的绝技，脚下彩环转满即会发动；人、猴、猪、马为单字灵符，无专属技，只凭普攻。</span></li>
+          <li><b>升阶</b><span>把同名同阶护法拖到一起升一阶；单字牌算 1 阶，只能把 1 阶同名灵符升到 2 阶，2 阶以上需用同阶灵符合成，最高五阶。</span></li>
+          <li><b>对垒</b><span>上方敌阵、下方我阵同时迎敌。妖到终点即伤本阵唐僧，谁家唐僧先归零谁输。</span></li>
+          <li><b>赏金</b><span>金币只能靠击杀妖怪获得：小妖 1 钱；妖王首级 3 钱，此后每只多得 2 钱，封顶 20 钱；打完一波本身不发赏金。</span></li>
+          <li><b>妖王</b><span>每五关现身一只妖王。妖王会定期震慑紫圈内的护法与单字灵符，被震慑期间无法攻击；紫圈是震慑范围，牌上的紫弧是剩余时间。</span></li>
+          <li><b>段位</b><span>沙弥、行者、罗汉、菩萨、佛陀、齐天六大段，每段五小段；每胜一局晋升一小段。</span></li>
+        </ol>
+        <div class="mini-recipes" id="howRecipes"></div>
+      </div>
+    </section>
+
+    <section id="codexScreen" class="modal-layer" aria-hidden="true">
+      <div class="modal-card codex-card">
+        <button id="codexClose" class="modal-close" type="button" aria-label="关闭">×</button>
+        <span class="modal-kicker">缘分簿</span>
+        <h2>西游护法谱</h2>
+        <div id="codexList" class="codex-list"></div>
+        <p class="codex-tip">四大兵种各有攻击方式与专属技；人、猴、猪、马为单字灵符，无专属技，抽到落阵即召；同名同阶护法重叠可升阶，最高五阶。</p>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="modal-layer" aria-hidden="true">
+      <div class="modal-card result-card">
+        <div id="resultSeal" class="result-seal">胜利</div>
+          <span id="resultKicker" class="modal-kicker">第 10 波</span>
+          <h2 id="resultTitle">胜利</h2>
+          <p id="resultBody">敌方唐僧先阵亡，我方唐僧尚存。</p>
+        <div id="resultRank" class="result-rank">
+          <span id="resultRankNote" class="result-rank-label">段位晋升</span>
+          <span class="result-rank-track">
+            <b id="resultRankFrom">沙弥·一</b>
+            <em>→</em>
+            <b id="resultRankTo">沙弥·二</b>
+          </span>
+        </div>
+        <div class="result-stats">
+          <div><span>抵达</span><b id="resultWave">10</b></div>
+          <div><span>降妖</span><b id="resultKills">0</b></div>
+          <div><span>合成</span><b id="resultMerges">0</b></div>
+        </div>
+        <button id="againBtn" class="primary-btn compact" type="button">再走一程</button>
+        <button id="homeBtn" class="text-btn" type="button">返回山门</button>
+      </div>
+    </section>
+
+    <div id="dragGhost" class="drag-ghost hidden" aria-hidden="true"></div>
+    <div id="announcer" class="sr-only" aria-live="assertive"></div>
+  </div>
+
+<script src="js/data.js?v=82"></script>
+<script src="js/audio.js?v=82"></script>
+<script src="js/game.js?v=82"></script>
+<script src="js/render.js?v=82"></script>
+<script src="js/ui.js?v=82"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
